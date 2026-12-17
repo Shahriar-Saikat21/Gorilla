@@ -1,0 +1,58 @@
+{
+  "name": "gorilla",
+  "productName": "Gorilla",
+  "version": "0.1.0",
+  "description": "Gorilla: say it, Gorilla does it. An open-source voice and screen agent for Windows, macOS and Linux that works with any AI model.",
+  "main": "./out/main/index.js",
+  "author": "Gorilla contributors",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:brain": "cd brain && uv run --no-sync python -m pytest -q",
+    "brain:setup": "cd brain && uv venv --python 3.13 && uv pip install -e .[dev,local-stt]",
+    "lock-brain": "node scripts/lock-brain.mjs",
+    "stage-brain": "node scripts/stage-brain.mjs",
+    "pack": "npm run build && electron-builder --dir --publish never",
+    "dist": "npm run build && npm run stage-brain && electron-builder --publish never",
+    "dist:win": "npm run build && npm run stage-brain && electron-builder --win --publish never",
+    "dist:mac": "npm run build && npm run stage-brain && electron-builder --mac --publish never",
+    "dist:linux": "npm run build && npm run stage-brain && electron-builder --linux --publish never"
+  },
+  "dependencies": {
+    "koffi": "3.5.0",
+    "uiohook-napi": "1.5.5",
+    "ws": "8.23.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/ws": "8.18.2",
+    "@vitejs/plugin-react": "6.3.1",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  },
+  "keywords": [
+    "electron",
+    "agent",
+    "computer-use",
+    "voice",
+    "accessibility",
+    "automation",
+    "llm"
+  ]
+}

@@ -1,0 +1,24 @@
+# Node / Electron
+node_modules/
+out/
+release/
+*.tsbuildinfo
+
+# The bundled brain is staged at build time (npm run stage-brain)
+build/brain/
+
+# Python
+brain/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+brain/build/
+brain/runs/
+.pytest_cache/
+.coverage
+
+# Local
+*.log
+.env
+.DS_Store
+Thumbs.db
